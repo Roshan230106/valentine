@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+}
+.slide{
+  display:none;
+  height:100vh;
+  width:100vw;
+  text-align:center;
+  color:#fff;
+  padding:40px;
+  box-sizing:border-box;
+}
+.slide.active{display:block;}
+h1{font-size:42px;}
+p{font-size:22px;}
+button{
+  padding:15px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  margin-top:30px;
+}
+.heart{
+  position:absolute;
+  font-size:30px;
+  animation:float 6s infinite;
+}
+@keyframes float{
+  0%{bottom:-10%;opacity:0;}
+  50%{opacity:1;}
+  100%{bottom:110%;opacity:0;}
+}
+.hug{
+  font-size:80px;
+  animation:hug 1s infinite alternate;
+}
+@keyframes hug{
+  from{transform:scale(1);}
+  to{transform:scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide active">
+  <h1>Hey My Love 🧸❤️</h1>
+  <p>You are the cutest part of my life 💕
+   From the moment I met you, I knew you'd be special 💖. Your smile lit up my world, and your laughter became my favorite sound 🎶. Your quirks, your passions, your kindness – everything about you makes me feel seen and loved ❤️</p>
+  <p>🐼🧸💖</p>
+  <button onclick="next()">Next ➡️</button>
+</div>
+
+<div class="slide">
+  <h1>You make my world beautiful 🌸</h1>
+  <p>Every smile of yours = my happiness 💞
+   Nogaamal en thozhillll...Saindhaal pothum,Un nuni mookai kaadhoodu,Nulaiithaal podhum,Kannodu kan parkkum,Kadhal podhum,Iru kankonda dhooram pol Thalli iru podhum...</p>
+  <p>❤️❤️❤️</p>
+  <button onclick="next()">Reveal 💌</button>
+</div>
+
+<div class="slide">
+  <h1 id="love">I ❤️ You</h1>
+  <p>More than words can say 😘</p>
+  <div class="hug">🤗🤗</div>
+</div>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let i=0;
+function next(){
+  slides[i].classList.remove('active');
+  i++;
+  slides[i].classList.add('active');
+}
+setInterval(()=>{
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'%';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
